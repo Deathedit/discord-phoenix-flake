@@ -41,7 +41,7 @@ let
     inherit desktopName;
     genericName = "Instant Messenger";
     exec = "${pname} %u";
-    # The x86_64 Phoenix payload ships no icon; use the one from the Electron client
+    # The x86_64 Phoenix payload ships no icon; use the Electron Canary client icon
     icon = pname;
     mimeTypes = [ "x-scheme-handler/discord" ];
     startupWMClass = appId;
