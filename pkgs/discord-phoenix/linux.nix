@@ -41,7 +41,8 @@ let
     inherit desktopName;
     genericName = "Instant Messenger";
     exec = "${pname} %u";
-    icon = "internet-chat";
+    # The x86_64 Phoenix payload ships no icon; use the one from the Electron client
+    icon = pname;
     mimeTypes = [ "x-scheme-handler/discord" ];
     startupWMClass = appId;
     categories = [
@@ -52,6 +53,7 @@ let
   installDesktop = ''
     mkdir -p "$out/share"
     ln -s ${desktopItem}/share/applications "$out/share/applications"
+    install -Dm644 ${./discord.png} "$out/share/icons/hicolor/256x256/apps/${pname}.png"
     ${
       if pname == "discord-phoenix" then
         ''
